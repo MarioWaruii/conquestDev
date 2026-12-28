@@ -108,265 +108,265 @@ function normalizeState(parsed: Partial<State> | null | undefined): State {
   return { ...EMPTY, ...parsed, messages: parsed.messages ?? [] };
 }
 
-  function loadLocalState(): State {
-    if (typeof localStorage === "undefined") return EMPTY;
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (!raw) return EMPTY;
-      return normalizeState(JSON.parse(raw) as Partial<State>);
-    } catch {
-      return EMPTY;
-    }
+function loadLocalState(): State {
+  if (typeof localStorage === "undefined") return EMPTY;
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return EMPTY;
+    return normalizeState(JSON.parse(raw) as Partial<State>);
+  } catch {
+    return EMPTY;
+  }
+}
+
+function saveLocalState(state: State) {
+  if (typeof localStorage === "undefined") return;
+  localStorage.setItem(KEY, JSON.stringify(state));
+}
+
+export function clearLocalState() {
+  if (typeof localStorage === "undefined") return;
+  localStorage.removeItem(KEY);
+}
+
+type ProfileRow = {
+  user_id: string;
+  name: string;
+  started: boolean;
+  since: number | null;
+};
+
+type GoalRow = {
+  id: string;
+  user_id: string;
+  kind: "Goal" | "Task";
+  title: string;
+  target: number;
+  logs: Record<string, number>;
+  archived: boolean;
+};
+
+type HabitRow = {
+  id: string;
+  user_id: string;
+  title: string;
+  target: number;
+  logs: Record<string, number>;
+  archived: boolean;
+};
+
+type NoteRow = {
+  id: string;
+  user_id: string;
+  at: number;
+  text: string;
+};
+
+type RecoveryEventRow = {
+  id: string;
+  user_id: string;
+  event_type: string;
+  at: number;
+  urge: number | null;
+};
+
+export async function ensureProfile(
+  userId: string,
+  defaultName = "",
+): Promise<ProfileRow | null> {
+  if (!supabase) return null;
+
+  const { data: existing, error: selectError } = await supabase
+    .from("profiles")
+    .select("user_id, name, started, since")
+    .eq("user_id", userId)
+    .maybeSingle<ProfileRow>();
+
+  if (selectError) {
+    throw new Error(`Failed to check profile: ${selectError.message}`);
+  }
+  if (existing) return existing;
+
+  const initial: ProfileRow = {
+    user_id: userId,
+    name: defaultName,
+    started: true,
+    since: null,
+  };
+  const { data: inserted, error: insertError } = await supabase
+    .from("profiles")
+    .upsert(initial, { onConflict: "user_id" })
+    .select("user_id, name, started, since")
+    .single<ProfileRow>();
+
+  if (insertError) {
+    throw new Error(`Failed to create profile: ${insertError.message}`);
+  }
+  return inserted;
+}
+
+export async function loadState(
+  userId?: string,
+  defaultName?: string,
+): Promise<State> {
+  if (!supabase || !userId) {
+    return supabase ? EMPTY : loadLocalState();
   }
 
-    function saveLocalState(state: State) {
-      if (typeof localStorage === "undefined") return;
-      localStorage.setItem(KEY, JSON.stringify(state));
-    }
+  const profile = await ensureProfile(userId, defaultName);
 
-    export function clearLocalState() {
-      if (typeof localStorage === "undefined") return;
-      localStorage.removeItem(KEY);
-    }
-
-    type ProfileRow = {
-      user_id: string;
-      name: string;
-      started: boolean;
-      since: number | null;
-    };
-
-    type GoalRow = {
-      id: string;
-      user_id: string;
-      kind: "Goal" | "Task";
-      title: string;
-      target: number;
-      logs: Record<string, number>;
-      archived: boolean;
-    };
-
-    type HabitRow = {
-      id: string;
-      user_id: string;
-      title: string;
-      target: number;
-      logs: Record<string, number>;
-      archived: boolean;
-    };
-
-    type NoteRow = {
-      id: string;
-      user_id: string;
-      at: number;
-      text: string;
-    };
-
-    type RecoveryEventRow = {
-      id: string;
-      user_id: string;
-      event_type: string;
-      at: number;
-      urge: number | null;
-    };
-
-    export async function ensureProfile(
-      userId: string,
-      defaultName = "",
-    ): Promise<ProfileRow | null> {
-      if (!supabase) return null;
-
-      const { data: existing, error: selectError } = await supabase
-        .from("profiles")
-        .select("user_id, name, started, since")
-        .eq("user_id", userId)
-        .maybeSingle<ProfileRow>();
-
-      if (selectError) {
-        throw new Error(`Failed to check profile: ${selectError.message}`);
-      }
-      if (existing) return existing;
-
-      const initial: ProfileRow = {
-        user_id: userId,
-        name: defaultName,
-        started: false,
-        since: null,
-      };
-      const { data: inserted, error: insertError } = await supabase
-        .from("profiles")
-        .upsert(initial, { onConflict: "user_id" })
-        .select("user_id, name, started, since")
-        .single<ProfileRow>();
-
-        if (insertError) {
-          throw new Error(`Failed to create profile: ${insertError.message}`);
-        }
-        return inserted;
-      }
-
-        export async function loadState(
-          userId?: string,
-          defaultName?: string,
-        ): Promise<State> {
-          if (!supabase || !userId) {
-            return supabase ? EMPTY : loadLocalState();
-          }
-
-          const profile = await ensureProfile(userId, defaultName);
-
-          const [goalsRes, habitsRes, notesRes, recoveryRes] = await Promise.all([
-            supabase
-              .from("goals")
-              .select("id, user_id, kind, title, target, logs, archived")
-              .eq("user_id", userId)
-              .order("created_at", { ascending: true }),
-            supabase
-              .from("habits")
-              .select("id, user_id, title, target, logs, archived")
-              .eq("user_id", userId)
-              .order("created_at", { ascending: true }),
-            supabase
-              .from("notes")
-              .select("id, user_id, at, text")
-              .eq("user_id", userId)
-              .order("at", { ascending: false }),
-            supabase
-              .from("recovery_events")
-              .select("id, user_id, event_type, at, urge")
-              .eq("user_id", userId)
-              .order("at", { ascending: false }),
-          ]);
+  const [goalsRes, habitsRes, notesRes, recoveryRes] = await Promise.all([
+    supabase
+      .from("goals")
+      .select("id, user_id, kind, title, target, logs, archived")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: true }),
+    supabase
+      .from("habits")
+      .select("id, user_id, title, target, logs, archived")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: true }),
+    supabase
+      .from("notes")
+      .select("id, user_id, at, text")
+      .eq("user_id", userId)
+      .order("at", { ascending: false }),
+    supabase
+      .from("recovery_events")
+      .select("id, user_id, event_type, at, urge")
+      .eq("user_id", userId)
+      .order("at", { ascending: false }),
+  ]);
 
   if (goalsRes.error) throw new Error(goalsRes.error.message);
-      if (habitsRes.error) throw new Error(habitsRes.error.message);
-      if (notesRes.error) throw new Error(notesRes.error.message);
-      if (recoveryRes.error) throw new Error(recoveryRes.error.message);
+  if (habitsRes.error) throw new Error(habitsRes.error.message);
+  if (notesRes.error) throw new Error(notesRes.error.message);
+  if (recoveryRes.error) throw new Error(recoveryRes.error.message);
 
-        const goalItems: Item[] = ((goalsRes.data ?? []) as GoalRow[]).map((g) => ({
-          id: g.id,
-          kind: g.kind,
-          title: g.title,
-          target: g.target,
-          logs: g.logs ?? {},
-          archived: g.archived,
-        }));
+  const goalItems: Item[] = ((goalsRes.data ?? []) as GoalRow[]).map((g) => ({
+    id: g.id,
+    kind: g.kind,
+    title: g.title,
+    target: g.target,
+    logs: g.logs ?? {},
+    archived: g.archived,
+  }));
 
-          const habitItems: Item[] = ((habitsRes.data ?? []) as HabitRow[]).map((h) => ({
-            id: h.id,
-            kind: "Habit",
-            title: h.title,
-            target: h.target,
-            logs: h.logs ?? {},
-            archived: h.archived,
-          }));
+  const habitItems: Item[] = ((habitsRes.data ?? []) as HabitRow[]).map((h) => ({
+    id: h.id,
+    kind: "Habit",
+    title: h.title,
+    target: h.target,
+    logs: h.logs ?? {},
+    archived: h.archived,
+  }));
 
-          const notes: Note[] = ((notesRes.data ?? []) as NoteRow[]).map((n) => ({
-            id: n.id,
-            at: n.at,
-            text: n.text,
-          }));
+  const notes: Note[] = ((notesRes.data ?? []) as NoteRow[]).map((n) => ({
+    id: n.id,
+    at: n.at,
+    text: n.text,
+  }));
 
-        const cravings: Craving[] = ((recoveryRes.data ?? []) as RecoveryEventRow[])
-          .filter((e) => e.event_type === "craving")
-          .map((e) => ({
-            id: e.id,
-            at: e.at,
-            urge: e.urge ?? 3,
-          }));
+  const cravings: Craving[] = ((recoveryRes.data ?? []) as RecoveryEventRow[])
+    .filter((e) => e.event_type === "craving")
+    .map((e) => ({
+      id: e.id,
+      at: e.at,
+      urge: e.urge ?? 3,
+    }));
 
-        const state: State = {
-          ...EMPTY,
-          name: profile?.name ?? "",
-          started: profile?.started ?? false,
-          since: profile?.since ?? null,
-          items: [...goalItems, ...habitItems],
-          notes,
-          cravings,
-        };
+  const state: State = {
+    ...EMPTY,
+    name: profile?.name ?? "",
+    started: profile?.started ?? false,
+    since: profile?.since ?? null,
+    items: [...goalItems, ...habitItems],
+    notes,
+    cravings,
+  };
 
-        saveLocalState(state);
-        return state;
-      }
+  saveLocalState(state);
+  return state;
+}
 
-      export async function saveState(state: State, userId?: string): Promise<void> {
-        if (!supabase) {
-          saveLocalState(state);
-          return;
-        }
-        if (!userId) return;
+export async function saveState(state: State, userId?: string): Promise<void> {
+  if (!supabase) {
+    saveLocalState(state);
+    return;
+  }
+  if (!userId) return;
 
-        saveLocalState(state);
+  saveLocalState(state);
 
-        const goalRows: GoalRow[] = state.items
-          .filter((i) => i.kind !== "Habit")
-          .map((i) => ({
-            id: i.id,
-            user_id: userId,
-            kind: i.kind === "Task" ? "Task" : "Goal",
-            title: i.title,
-            target: i.target,
-            logs: i.logs,
-            archived: i.archived,
-          }));
+  const goalRows: GoalRow[] = state.items
+    .filter((i) => i.kind !== "Habit")
+    .map((i) => ({
+      id: i.id,
+      user_id: userId,
+      kind: i.kind === "Task" ? "Task" : "Goal",
+      title: i.title,
+      target: i.target,
+      logs: i.logs,
+      archived: i.archived,
+    }));
 
-        const habitRows: HabitRow[] = state.items
-          .filter((i) => i.kind === "Habit")
-          .map((i) => ({
-            id: i.id,
-            user_id: userId,
-            title: i.title,
-            target: i.target,
-            logs: i.logs,
-            archived: i.archived,
-          }));
+  const habitRows: HabitRow[] = state.items
+    .filter((i) => i.kind === "Habit")
+    .map((i) => ({
+      id: i.id,
+      user_id: userId,
+      title: i.title,
+      target: i.target,
+      logs: i.logs,
+      archived: i.archived,
+    }));
 
-        const noteRows: NoteRow[] = state.notes.map((n) => ({
-          id: n.id,
-          user_id: userId,
-          at: n.at,
-          text: n.text,
-        }));
+  const noteRows: NoteRow[] = state.notes.map((n) => ({
+    id: n.id,
+    user_id: userId,
+    at: n.at,
+    text: n.text,
+  }));
 
-        const recoveryRows: RecoveryEventRow[] = state.cravings.map((c) => ({
-          id: c.id,
-          user_id: userId,
-          event_type: "craving",
-          at: c.at,
-          urge: c.urge,
-        }));
+  const recoveryRows: RecoveryEventRow[] = state.cravings.map((c) => ({
+    id: c.id,
+    user_id: userId,
+    event_type: "craving",
+    at: c.at,
+    urge: c.urge,
+  }));
 
-        const ops = [
-          supabase.from("profiles").upsert(
-            {
-              user_id: userId,
-              name: state.name,
-              started: state.started,
-              since: state.since,
-              updated_at: new Date().toISOString(),
-            },
-            { onConflict: "user_id" },
-          ),
-          goalRows.length
-            ? supabase.from("goals").upsert(goalRows, { onConflict: "id" })
-            : Promise.resolve({ error: null }),
-          habitRows.length
-            ? supabase.from("habits").upsert(habitRows, { onConflict: "id" })
-            : Promise.resolve({ error: null }),
-          noteRows.length
-            ? supabase.from("notes").upsert(noteRows, { onConflict: "id" })
-            : Promise.resolve({ error: null }),
-          recoveryRows.length
-            ? supabase
-              .from("recovery_events")
-              .upsert(recoveryRows, { onConflict: "id" })
-            : Promise.resolve({ error: null }),
-        ];
+  const ops = [
+    supabase.from("profiles").upsert(
+      {
+        user_id: userId,
+        name: state.name,
+        started: state.started,
+        since: state.since,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "user_id" },
+    ),
+    goalRows.length
+      ? supabase.from("goals").upsert(goalRows, { onConflict: "id" })
+      : Promise.resolve({ error: null }),
+    habitRows.length
+      ? supabase.from("habits").upsert(habitRows, { onConflict: "id" })
+      : Promise.resolve({ error: null }),
+    noteRows.length
+      ? supabase.from("notes").upsert(noteRows, { onConflict: "id" })
+      : Promise.resolve({ error: null }),
+    recoveryRows.length
+      ? supabase
+        .from("recovery_events")
+        .upsert(recoveryRows, { onConflict: "id" })
+      : Promise.resolve({ error: null }),
+  ];
 
-        const results = await Promise.all(ops);
-        for (const res of results) {
-          if (res.error) {
-            console.warn("[conquest] Failed to save state to Supabase:", res.error.message);
-          }
-        }
-      }
+  const results = await Promise.all(ops);
+  for (const res of results) {
+    if (res.error) {
+      console.warn("[conquest] Failed to save state to Supabase:", res.error.message);
+    }
+  }
+}

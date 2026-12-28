@@ -184,7 +184,7 @@ export function AuthScreen({
 
   return (
     <>
-      <div className="rounded-3xl bg-plum p-6">
+      <div className="rounded-lg bg-plum p-6">
         <p className="text-xs font-bold tracking-widest text-amber">CONQUEST</p>
         <h1 className="mt-3 font-display text-4xl leading-tight text-white">
           {mode === "signUp"
@@ -209,12 +209,12 @@ export function AuthScreen({
       </div>
 
       {error && (
-        <div className="rounded-2xl border border-line bg-card p-3 text-sm font-semibold text-plum">
+        <div className="rounded-lg border border-line bg-card p-3 text-sm font-semibold text-plum">
           {error}
         </div>
       )}
       {notice && (
-        <div className="rounded-2xl bg-pale p-3 text-sm font-semibold text-plum">
+        <div className="rounded-lg bg-pale p-3 text-sm font-semibold text-plum">
           {notice}
         </div>
       )}
@@ -225,14 +225,14 @@ export function AuthScreen({
             type="button"
             disabled={busy}
             onClick={() => void handleResend()}
-            className="min-h-12 rounded-2xl bg-orange font-bold text-plum disabled:opacity-60"
+            className="min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
           >
             {busy ? "Sending..." : "Resend confirmation email"}
           </button>
           <button
             type="button"
             onClick={() => switchMode("signIn")}
-            className="min-h-12 rounded-2xl bg-pale font-semibold text-plum"
+            className="min-h-12 rounded-lg bg-pale font-semibold text-plum"
           >
             Back to sign in
           </button>
@@ -241,7 +241,7 @@ export function AuthScreen({
 
       {mode === "signIn" && (
         <form onSubmit={(e) => void handleSignIn(e)} className="flex flex-col gap-3">
-          <label className="block rounded-2xl border border-line bg-card p-3">
+          <label className="block rounded-lg border border-line bg-card p-3">
             <span className="text-xs font-bold tracking-wide text-purple">EMAIL</span>
             <input
               type="email"
@@ -251,7 +251,7 @@ export function AuthScreen({
               onChange={(e) => setEmail(e.target.value)}
             />
           </label>
-          <label className="block rounded-2xl border border-line bg-card p-3">
+          <label className="block rounded-lg border border-line bg-card p-3">
             <span className="text-xs font-bold tracking-wide text-purple">PASSWORD</span>
             <input
               type="password"
@@ -264,7 +264,7 @@ export function AuthScreen({
           <button
             type="submit"
             disabled={busy}
-            className="min-h-12 rounded-2xl bg-orange font-bold text-plum disabled:opacity-60"
+            className="min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
           >
             {busy ? "Signing in..." : "Sign in"}
           </button>
@@ -289,7 +289,7 @@ export function AuthScreen({
 
       {mode === "signUp" && (
         <form onSubmit={(e) => void handleSignUp(e)} className="flex flex-col gap-3">
-          <label className="block rounded-2xl border border-line bg-card p-3">
+          <label className="block rounded-lg border border-line bg-card p-3">
             <span className="text-xs font-bold tracking-wide text-purple">
               YOUR NAME · OPTIONAL
             </span>
@@ -302,7 +302,7 @@ export function AuthScreen({
               onChange={(e) => setName(e.target.value)}
             />
           </label>
-          <label className="block rounded-2xl border border-line bg-card p-3">
+          <label className="block rounded-lg border border-line bg-card p-3">
             <span className="text-xs font-bold tracking-wide text-purple">EMAIL</span>
             <input
               type="email"
@@ -312,7 +312,7 @@ export function AuthScreen({
               onChange={(e) => setEmail(e.target.value)}
             />
           </label>
-          <label className="block rounded-2xl border border-line bg-card p-3">
+          <label className="block rounded-lg border border-line bg-card p-3">
             <span className="text-xs font-bold tracking-wide text-purple">
               PASSWORD (MIN 6 CHARS)
             </span>
@@ -327,14 +327,14 @@ export function AuthScreen({
           <button
             type="submit"
             disabled={busy}
-            className="min-h-12 rounded-2xl bg-orange font-bold text-plum disabled:opacity-60"
+            className="min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
           >
             {busy ? "Creating account..." : "Create account"}
           </button>
           <button
             type="button"
             onClick={() => switchMode("signIn")}
-            className="min-h-12 rounded-2xl bg-pale font-semibold text-plum"
+            className="min-h-12 rounded-lg bg-pale font-semibold text-plum"
           >
             Already have an account? Sign in
           </button>
@@ -343,7 +343,7 @@ export function AuthScreen({
 
       {mode === "reset" && (
         <form onSubmit={(e) => void handleReset(e)} className="flex flex-col gap-3">
-          <label className="block rounded-2xl border border-line bg-card p-3">
+          <label className="block rounded-lg border border-line bg-card p-3">
             <span className="text-xs font-bold tracking-wide text-purple">EMAIL</span>
             <input
               type="email"
@@ -356,14 +356,14 @@ export function AuthScreen({
           <button
             type="submit"
             disabled={busy}
-            className="min-h-12 rounded-2xl bg-orange font-bold text-plum disabled:opacity-60"
+            className="min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
           >
             {busy ? "Sending link..." : "Send reset link"}
           </button>
           <button
             type="button"
             onClick={() => switchMode("signIn")}
-            className="min-h-12 rounded-2xl bg-pale font-semibold text-plum"
+            className="min-h-12 rounded-lg bg-pale font-semibold text-plum"
           >
             Back to sign in
           </button>
@@ -375,7 +375,7 @@ export function AuthScreen({
           onSubmit={(e) => void handleUpdatePassword(e)}
           className="flex flex-col gap-3"
         >
-          <label className="block rounded-2xl border border-line bg-card p-3">
+          <label className="block rounded-lg border border-line bg-card p-3">
             <span className="text-xs font-bold tracking-wide text-purple">
               NEW PASSWORD (MIN 6 CHARS)
             </span>
@@ -390,7 +390,7 @@ export function AuthScreen({
           <button
             type="submit"
             disabled={busy}
-            className="min-h-12 rounded-2xl bg-orange font-bold text-plum disabled:opacity-60"
+            className="min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
           >
             {busy ? "Saving..." : "Save new password"}
           </button>
@@ -399,7 +399,7 @@ export function AuthScreen({
 
       <button
         type="button"
-        className="min-h-12 rounded-2xl bg-pale font-semibold text-plum"
+        className="min-h-12 rounded-lg bg-pale font-semibold text-plum"
         onClick={onOpenSos}
       >
         Open SOS without setup

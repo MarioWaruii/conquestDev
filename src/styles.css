@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --color-bg: #faf7fc;
-  --color-ink: #251533;
-  --color-muted: #695c75;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #f3edf9;
+  --color-ink: #1e102b;
+  --color-muted: #655773;
   --color-plum: #240046;
   --color-purple: #5a189a;
-  --color-pale: #f1e8fa;
-  --color-line: #e8dfef;
+  --color-pale: #eadcf8;
+  --color-line: #dfd3ec;
   --color-orange: #ff6d00;
   --color-amber: #ff9e00;
   --color-card: #ffffff;
@@ -28,9 +28,20 @@
   }
   body {
     margin: 0;
-    background: var(--color-bg);
+    background-color: var(--color-bg);
+    background-image:
+      radial-gradient(circle at 85% 8%, rgba(255, 109, 0, 0.14), transparent 38%),
+      radial-gradient(circle at 12% 24%, rgba(90, 24, 154, 0.16), transparent 44%),
+      radial-gradient(circle at 80% 88%, rgba(36, 0, 70, 0.10), transparent 42%),
+      linear-gradient(180deg, #f6f1fc 0%, #ede3f7 100%);
+    background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .font-display {
+    letter-spacing: -0.025em;
+    font-weight: 700;
   }
   @media (prefers-reduced-motion: reduce) {
     *,

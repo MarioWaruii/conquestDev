@@ -7,7 +7,7 @@ export function Sos({ onClose }: { onClose: () => void }) {
   const [mode, setMode] = useState<Mode>(null);
   return (
     <div className="flex flex-col gap-3">
-      <button type="button" className="self-start rounded-xl bg-pale px-4 py-3 text-sm font-semibold text-plum" onClick={onClose}>
+      <button type="button" className="self-start rounded-lg bg-pale px-4 py-3 text-sm font-semibold text-plum" onClick={onClose}>
         Close SOS
       </button>
       <p className="text-xs font-bold tracking-widest text-purple">SOS · FREE SUPPORT</p>
@@ -38,7 +38,7 @@ export function Sos({ onClose }: { onClose: () => void }) {
 
 function Quiet({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="min-h-12 rounded-2xl bg-pale px-4 py-3 text-left text-sm font-semibold text-plum">
+    <button type="button" onClick={onClick} className="min-h-12 rounded-lg bg-pale px-4 py-3 text-left text-sm font-semibold text-plum">
       {label}
     </button>
   );
@@ -51,7 +51,7 @@ function Breath() {
     return () => clearInterval(t);
   }, []);
   return (
-    <div className="flex flex-col items-center gap-4 rounded-3xl bg-plum px-6 py-8 text-center">
+    <div className="flex flex-col items-center gap-4 rounded-lg bg-plum px-6 py-8 text-center">
       <div
         className="grid size-40 place-items-center rounded-full bg-purple text-mist transition-transform duration-[4000ms] ease-in-out"
         style={{ transform: phase === "in" ? "scale(1)" : "scale(0.62)" }}
@@ -97,7 +97,7 @@ function Ripple() {
     return () => cancelAnimationFrame(id);
   }, []);
   return (
-    <div className="overflow-hidden rounded-3xl bg-plum">
+    <div className="overflow-hidden rounded-lg bg-plum">
       <p className="px-4 pt-4 text-sm text-mist">Tap the water. There is no score.</p>
       <canvas
         ref={ref}
@@ -120,10 +120,10 @@ function Ripple() {
 function Pebbles() {
   const [stones, setStones] = useState<{ x: number; y: number; id: number }[]>([]);
   return (
-    <div className="rounded-3xl bg-plum p-4">
+    <div className="rounded-lg bg-plum p-4">
       <p className="mb-3 text-sm text-mist">Tap to place a pebble. Tap a pebble to lift it. No score, no timer.</p>
       <div
-        className="relative h-72 w-full overflow-hidden rounded-2xl bg-purple"
+        className="relative h-72 w-full overflow-hidden rounded-lg bg-purple"
         onClick={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           const x = e.clientX - rect.left;
