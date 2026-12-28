@@ -3,7 +3,7 @@ import { d as require_jsx_runtime, f as require_react } from "../_libs/@tanstack
 import { a as Flame, i as Plus, n as Sparkles, o as Compass, r as Shield, s as ArrowLeft } from "../_libs/lucide-react.mjs";
 import { t as createClient } from "../_libs/supabase__supabase-js.mjs";
 import { n as TSS_SERVER_FUNCTION, r as getServerFnById, t as createServerFn } from "./ssr.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-D-W7eUO2.js
+// node_modules/.nitro/vite/services/ssr/assets/routes-DccTvBGf.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var rawUrl = "https://hbmnzaxprpwesqjmlrie.supabase.co";
@@ -153,7 +153,7 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 	}
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "rounded-3xl bg-plum p-6",
+			className: "rounded-lg bg-plum p-6",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-xs font-bold tracking-widest text-amber",
@@ -170,11 +170,11 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 			]
 		}),
 		error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "rounded-2xl border border-line bg-card p-3 text-sm font-semibold text-plum",
+			className: "rounded-lg border border-line bg-card p-3 text-sm font-semibold text-plum",
 			children: error
 		}),
 		notice && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "rounded-2xl bg-pale p-3 text-sm font-semibold text-plum",
+			className: "rounded-lg bg-pale p-3 text-sm font-semibold text-plum",
 			children: notice
 		}),
 		mode === "confirm" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -183,12 +183,12 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 				type: "button",
 				disabled: busy,
 				onClick: () => void handleResend(),
-				className: "min-h-12 rounded-2xl bg-orange font-bold text-plum disabled:opacity-60",
+				className: "min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60",
 				children: busy ? "Sending..." : "Resend confirmation email"
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				onClick: () => switchMode("signIn"),
-				className: "min-h-12 rounded-2xl bg-pale font-semibold text-plum",
+				className: "min-h-12 rounded-lg bg-pale font-semibold text-plum",
 				children: "Back to sign in"
 			})]
 		}),
@@ -197,7 +197,7 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 			className: "flex flex-col gap-3",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-					className: "block rounded-2xl border border-line bg-card p-3",
+					className: "block rounded-lg border border-line bg-card p-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "text-xs font-bold tracking-wide text-purple",
 						children: "EMAIL"
@@ -210,7 +210,7 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-					className: "block rounded-2xl border border-line bg-card p-3",
+					className: "block rounded-lg border border-line bg-card p-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "text-xs font-bold tracking-wide text-purple",
 						children: "PASSWORD"
@@ -225,7 +225,7 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "submit",
 					disabled: busy,
-					className: "min-h-12 rounded-2xl bg-orange font-bold text-plum disabled:opacity-60",
+					className: "min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60",
 					children: busy ? "Signing in..." : "Sign in"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -249,7 +249,7 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 			className: "flex flex-col gap-3",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-					className: "block rounded-2xl border border-line bg-card p-3",
+					className: "block rounded-lg border border-line bg-card p-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "text-xs font-bold tracking-wide text-purple",
 						children: "YOUR NAME · OPTIONAL"
@@ -263,7 +263,7 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-					className: "block rounded-2xl border border-line bg-card p-3",
+					className: "block rounded-lg border border-line bg-card p-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "text-xs font-bold tracking-wide text-purple",
 						children: "EMAIL"
@@ -276,7 +276,7 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-					className: "block rounded-2xl border border-line bg-card p-3",
+					className: "block rounded-lg border border-line bg-card p-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "text-xs font-bold tracking-wide text-purple",
 						children: "PASSWORD (MIN 6 CHARS)"
@@ -291,13 +291,13 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "submit",
 					disabled: busy,
-					className: "min-h-12 rounded-2xl bg-orange font-bold text-plum disabled:opacity-60",
+					className: "min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60",
 					children: busy ? "Creating account..." : "Create account"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: () => switchMode("signIn"),
-					className: "min-h-12 rounded-2xl bg-pale font-semibold text-plum",
+					className: "min-h-12 rounded-lg bg-pale font-semibold text-plum",
 					children: "Already have an account? Sign in"
 				})
 			]
@@ -307,7 +307,7 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 			className: "flex flex-col gap-3",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-					className: "block rounded-2xl border border-line bg-card p-3",
+					className: "block rounded-lg border border-line bg-card p-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "text-xs font-bold tracking-wide text-purple",
 						children: "EMAIL"
@@ -322,13 +322,13 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "submit",
 					disabled: busy,
-					className: "min-h-12 rounded-2xl bg-orange font-bold text-plum disabled:opacity-60",
+					className: "min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60",
 					children: busy ? "Sending link..." : "Send reset link"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: () => switchMode("signIn"),
-					className: "min-h-12 rounded-2xl bg-pale font-semibold text-plum",
+					className: "min-h-12 rounded-lg bg-pale font-semibold text-plum",
 					children: "Back to sign in"
 				})
 			]
@@ -337,7 +337,7 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 			onSubmit: (e) => void handleUpdatePassword(e),
 			className: "flex flex-col gap-3",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-				className: "block rounded-2xl border border-line bg-card p-3",
+				className: "block rounded-lg border border-line bg-card p-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: "text-xs font-bold tracking-wide text-purple",
 					children: "NEW PASSWORD (MIN 6 CHARS)"
@@ -351,13 +351,13 @@ function AuthScreen({ initialMode = "signIn", onOpenSos, onPasswordUpdated }) {
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "submit",
 				disabled: busy,
-				className: "min-h-12 rounded-2xl bg-orange font-bold text-plum disabled:opacity-60",
+				className: "min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60",
 				children: busy ? "Saving..." : "Save new password"
 			})]
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 			type: "button",
-			className: "min-h-12 rounded-2xl bg-pale font-semibold text-plum",
+			className: "min-h-12 rounded-lg bg-pale font-semibold text-plum",
 			onClick: onOpenSos,
 			children: "Open SOS without setup"
 		})
@@ -370,7 +370,7 @@ function Sos({ onClose }) {
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
-				className: "self-start rounded-xl bg-pale px-4 py-3 text-sm font-semibold text-plum",
+				className: "self-start rounded-lg bg-pale px-4 py-3 text-sm font-semibold text-plum",
 				onClick: onClose,
 				children: "Close SOS"
 			}),
@@ -419,7 +419,7 @@ function Quiet({ label, onClick }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 		type: "button",
 		onClick,
-		className: "min-h-12 rounded-2xl bg-pale px-4 py-3 text-left text-sm font-semibold text-plum",
+		className: "min-h-12 rounded-lg bg-pale px-4 py-3 text-left text-sm font-semibold text-plum",
 		children: label
 	});
 }
@@ -430,7 +430,7 @@ function Breath() {
 		return () => clearInterval(t);
 	}, []);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex flex-col items-center gap-4 rounded-3xl bg-plum px-6 py-8 text-center",
+		className: "flex flex-col items-center gap-4 rounded-lg bg-plum px-6 py-8 text-center",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "grid size-40 place-items-center rounded-full bg-purple text-mist transition-transform duration-[4000ms] ease-in-out",
@@ -484,7 +484,7 @@ function Ripple() {
 		return () => cancelAnimationFrame(id);
 	}, []);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "overflow-hidden rounded-3xl bg-plum",
+		className: "overflow-hidden rounded-lg bg-plum",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "px-4 pt-4 text-sm text-mist",
 			children: "Tap the water. There is no score."
@@ -507,12 +507,12 @@ function Ripple() {
 function Pebbles() {
 	const [stones, setStones] = (0, import_react.useState)([]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "rounded-3xl bg-plum p-4",
+		className: "rounded-lg bg-plum p-4",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "mb-3 text-sm text-mist",
 			children: "Tap to place a pebble. Tap a pebble to lift it. No score, no timer."
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "relative h-72 w-full overflow-hidden rounded-2xl bg-purple",
+			className: "relative h-72 w-full overflow-hidden rounded-lg bg-purple",
 			onClick: (e) => {
 				const rect = e.currentTarget.getBoundingClientRect();
 				const x = e.clientX - rect.left;
@@ -648,7 +648,7 @@ async function ensureProfile(userId, defaultName = "") {
 	const initial = {
 		user_id: userId,
 		name: defaultName,
-		started: false,
+		started: true,
 		since: null
 	};
 	const { data: inserted, error: insertError } = await supabase.from("profiles").upsert(initial, { onConflict: "user_id" }).select("user_id, name, started, since").single();
@@ -848,11 +848,11 @@ function ConquestApp() {
 			subscription.unsubscribe();
 		};
 	}, []);
-	const confirmedUserId = session && session.user.email_confirmed_at ? session.user.id : void 0;
+	const activeUserId = session?.user.id;
 	(0, import_react.useEffect)(() => {
 		if (!authReady) return;
 		let cancelled = false;
-		if (supabase && !confirmedUserId) {
+		if (supabase && !activeUserId) {
 			clearInMemoryState();
 			setReady(true);
 			return;
@@ -860,7 +860,7 @@ function ConquestApp() {
 		setReady(false);
 		setLoadError("");
 		const displayName = typeof session?.user.user_metadata?.display_name === "string" ? session.user.user_metadata.display_name : "";
-		loadState(confirmedUserId, displayName).then((loaded) => {
+		loadState(activeUserId, displayName).then((loaded) => {
 			if (cancelled) return;
 			setData(loaded);
 			setReady(true);
@@ -873,11 +873,11 @@ function ConquestApp() {
 		return () => {
 			cancelled = true;
 		};
-	}, [authReady, confirmedUserId]);
+	}, [authReady, activeUserId]);
 	function update(fn) {
 		setData((prev) => {
 			const next = fn(prev);
-			saveState(next, confirmedUserId);
+			saveState(next, activeUserId);
 			return next;
 		});
 	}
@@ -981,7 +981,7 @@ function ConquestApp() {
 		children: "Opening your workspace…"
 	})] });
 	let body = null;
-	const needsAuth = Boolean(supabase && (!confirmedUserId || recoveryMode));
+	const needsAuth = Boolean(supabase && (!activeUserId || recoveryMode));
 	if (screen === "sos") body = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sos, { onClose: () => setScreen("") });
 	else if (needsAuth) body = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthScreen, {
 		initialMode: recoveryMode ? "updatePassword" : "signIn",
@@ -989,7 +989,7 @@ function ConquestApp() {
 		onPasswordUpdated: () => setRecoveryMode(false)
 	});
 	else if (loadError) body = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "rounded-3xl bg-plum p-6",
+		className: "rounded-lg bg-plum p-6",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-xs font-bold tracking-widest text-amber",
@@ -1006,13 +1006,13 @@ function ConquestApp() {
 		]
 	}), session && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 		type: "button",
-		className: "min-h-12 rounded-2xl bg-pale font-semibold text-plum",
+		className: "min-h-12 rounded-lg bg-pale font-semibold text-plum",
 		onClick: () => void handleSignOut(),
 		children: "Sign out"
 	})] });
-	else if (!data.started) body = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+	else if (!activeUserId && !data.started) body = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "rounded-3xl bg-plum p-6",
+			className: "rounded-lg bg-plum p-6",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-xs font-bold tracking-widest text-amber",
@@ -1033,7 +1033,7 @@ function ConquestApp() {
 			]
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-			className: "block rounded-2xl border border-line bg-card p-3",
+			className: "block rounded-lg border border-line bg-card p-3",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 				className: "text-xs font-bold tracking-wide text-purple",
 				children: "YOUR NAME · OPTIONAL"
@@ -1054,13 +1054,13 @@ function ConquestApp() {
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 			type: "button",
-			className: "min-h-12 rounded-2xl bg-pale font-semibold text-plum",
+			className: "min-h-12 rounded-lg bg-pale font-semibold text-plum",
 			onClick: () => setScreen("sos"),
 			children: "Open SOS without setup"
 		}),
 		session && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 			type: "button",
-			className: "min-h-12 rounded-2xl border border-line bg-card font-semibold text-muted",
+			className: "min-h-12 rounded-lg border border-line bg-card font-semibold text-muted",
 			onClick: () => void handleSignOut(),
 			children: [
 				"Sign out (",
@@ -1081,7 +1081,7 @@ function ConquestApp() {
 			children: Object.keys(REWARDS).map((k) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				onClick: () => setKind(k),
-				className: `min-h-11 rounded-xl text-sm font-semibold ${k === kind ? "bg-orange text-plum" : "bg-pale text-plum"}`,
+				className: `min-h-11 rounded-lg text-sm font-semibold ${k === kind ? "bg-orange text-plum" : "bg-pale text-plum"}`,
 				children: k
 			}, k))
 		}),
@@ -1112,7 +1112,7 @@ function ConquestApp() {
 				children: item.title
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-3xl bg-plum p-5",
+				className: "rounded-lg bg-plum p-5",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 					className: "text-3xl text-white",
 					children: [
@@ -1138,14 +1138,14 @@ function ConquestApp() {
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
-					className: "min-h-12 rounded-2xl bg-pale font-semibold text-plum",
+					className: "min-h-12 rounded-lg bg-pale font-semibold text-plum",
 					onClick: () => log(item, item.target),
 					children: "Mark complete"
 				})
 			] }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
-				className: "min-h-12 rounded-2xl bg-pale font-semibold text-plum",
+				className: "min-h-12 rounded-lg bg-pale font-semibold text-plum",
 				onClick: () => {
 					update((d) => ({
 						...d,
@@ -1171,7 +1171,7 @@ function ConquestApp() {
 			children: "These notes stay on this device and are not shared."
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-			className: "block rounded-2xl border border-line bg-card p-3",
+			className: "block rounded-lg border border-line bg-card p-3",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 				className: "text-xs font-bold tracking-wide text-purple",
 				children: "NEW REFLECTION"
@@ -1198,7 +1198,7 @@ function ConquestApp() {
 			}
 		}),
 		data.notes.map((n) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
-			className: "rounded-2xl border border-line bg-card p-4",
+			className: "rounded-lg border border-line bg-card p-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-xs font-semibold text-purple",
 				children: new Date(n.at).toLocaleDateString()
@@ -1222,10 +1222,10 @@ function ConquestApp() {
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex max-h-80 flex-col gap-2 overflow-auto",
 			children: [data.messages.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "rounded-2xl bg-pale p-4 text-sm text-plum",
+				className: "rounded-lg bg-pale p-4 text-sm text-plum",
 				children: "Try: “Break my main goal into three actions I can finish today.”"
 			}), data.messages.map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: `rounded-2xl p-3 text-sm leading-relaxed ${m.role === "user" ? "bg-pale text-plum" : "bg-plum text-mist"}`,
+				className: `rounded-lg p-3 text-sm leading-relaxed ${m.role === "user" ? "bg-pale text-plum" : "bg-plum text-mist"}`,
 				children: m.text
 			}, m.at + m.role))]
 		}),
@@ -1234,7 +1234,7 @@ function ConquestApp() {
 			children: coachError
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-			className: "block rounded-2xl border border-line bg-card p-3",
+			className: "block rounded-lg border border-line bg-card p-3",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 				className: "text-xs font-bold tracking-wide text-purple",
 				children: "MESSAGE"
@@ -1262,7 +1262,7 @@ function ConquestApp() {
 			children: "Prices are the product proposal. This build does not charge a card or a store account."
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "rounded-2xl border border-line bg-card p-4",
+			className: "rounded-lg border border-line bg-card p-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "font-semibold",
 				children: "Free · $0"
@@ -1272,7 +1272,7 @@ function ConquestApp() {
 			})]
 		}),
 		PLANS.map((plan) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "rounded-3xl bg-plum p-5 text-white",
+			className: "rounded-lg bg-plum p-5 text-white",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-xs font-bold tracking-widest text-amber",
@@ -1328,7 +1328,7 @@ function ConquestApp() {
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 			type: "button",
-			className: "min-h-12 rounded-2xl bg-orange font-bold text-plum",
+			className: "min-h-12 rounded-lg bg-orange font-bold text-plum",
 			onClick: () => setScreen("sos"),
 			children: "Need SOS?"
 		}),
@@ -1350,7 +1350,7 @@ function ConquestApp() {
 		}, i.id)),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 			type: "button",
-			className: "rounded-2xl border border-line bg-card p-4 text-left",
+			className: "rounded-lg border border-line bg-card p-4 text-left",
 			onClick: () => setScreen("notebook"),
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "font-semibold",
@@ -1362,7 +1362,7 @@ function ConquestApp() {
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 			type: "button",
-			className: "rounded-2xl border border-line bg-card p-4 text-left",
+			className: "rounded-lg border border-line bg-card p-4 text-left",
 			onClick: () => setScreen("coach"),
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "font-semibold",
@@ -1374,7 +1374,7 @@ function ConquestApp() {
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 			type: "button",
-			className: "flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-pale font-semibold text-plum",
+			className: "flex min-h-12 items-center justify-center gap-2 rounded-lg bg-pale font-semibold text-plum",
 			onClick: () => setScreen("new"),
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { size: 16 }), " Quick add"]
 		})
@@ -1421,12 +1421,12 @@ function ConquestApp() {
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
-				className: "min-h-12 rounded-2xl bg-orange font-bold text-plum",
+				className: "min-h-12 rounded-lg bg-orange font-bold text-plum",
 				onClick: () => setScreen("sos"),
 				children: "Open SOS"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-3xl bg-plum p-5",
+				className: "rounded-lg bg-plum p-5",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-xs font-bold tracking-widest text-amber",
@@ -1442,7 +1442,7 @@ function ConquestApp() {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
-						className: "mt-4 min-h-12 w-full rounded-2xl bg-orange font-bold text-plum",
+						className: "mt-4 min-h-12 w-full rounded-lg bg-orange font-bold text-plum",
 						onClick: () => {
 							const at = Date.now();
 							setNow(at);
@@ -1470,13 +1470,13 @@ function ConquestApp() {
 				].map((n) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					onClick: () => setUrge(n),
-					className: `min-h-12 rounded-xl font-bold ${n === urge ? "bg-orange text-plum" : "bg-pale text-plum"}`,
+					className: `min-h-12 rounded-lg font-bold ${n === urge ? "bg-orange text-plum" : "bg-pale text-plum"}`,
 					children: n
 				}, n))
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
-				className: "min-h-12 rounded-2xl bg-pale font-semibold text-plum",
+				className: "min-h-12 rounded-lg bg-pale font-semibold text-plum",
 				onClick: () => update((d) => ({
 					...d,
 					cravings: [{
@@ -1488,7 +1488,7 @@ function ConquestApp() {
 				children: "Log check-in"
 			}),
 			data.cravings.slice(0, 8).map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-2xl border border-line bg-card p-4",
+				className: "rounded-lg border border-line bg-card p-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 					className: "font-semibold",
 					children: [
@@ -1513,7 +1513,7 @@ function ConquestApp() {
 			children: "Live friends, groups and shared streaks need accounts and a server. Until then, keep a private pledge you can see each day."
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "flex gap-3 rounded-2xl border border-line bg-card p-4",
+			className: "flex gap-3 rounded-lg border border-line bg-card p-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shield, {
 				className: "shrink-0 text-purple",
 				size: 20
@@ -1535,7 +1535,7 @@ function ConquestApp() {
 			"Private groups",
 			"Accountability partners"
 		].map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "rounded-2xl border border-line bg-card p-4",
+			className: "rounded-lg border border-line bg-card p-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "font-semibold",
 				children: t
@@ -1552,7 +1552,7 @@ function ConquestApp() {
 			children: "How far you’ve come"
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "rounded-3xl bg-plum p-5",
+			className: "rounded-lg bg-plum p-5",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 					className: "text-3xl text-white",
@@ -1598,7 +1598,7 @@ function ConquestApp() {
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 			type: "button",
-			className: "rounded-2xl border border-line bg-card p-4 text-left",
+			className: "rounded-lg border border-line bg-card p-4 text-left",
 			onClick: () => setScreen("pro"),
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "font-semibold",
@@ -1609,7 +1609,7 @@ function ConquestApp() {
 			})]
 		}),
 		session && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "flex items-center justify-between gap-3 rounded-2xl border border-line bg-card p-4",
+			className: "flex items-center justify-between gap-3 rounded-lg border border-line bg-card p-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "min-w-0",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -1622,20 +1622,21 @@ function ConquestApp() {
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				onClick: () => void handleSignOut(),
-				className: "shrink-0 rounded-xl bg-pale px-4 py-2 text-sm font-semibold text-plum",
+				className: "shrink-0 rounded-lg bg-pale px-4 py-2 text-sm font-semibold text-plum",
 				children: "Sign out"
 			})]
 		})
 	] });
+	const showNav = Boolean(!needsAuth && !loadError && (activeUserId || data.started) && !screen);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shell, {
-		nav: !needsAuth && !loadError && data.started && !screen ? tab : null,
+		nav: showNav ? tab : null,
 		onTab: setTab,
 		children: body
 	});
 }
 function Shell({ children, nav, onTab }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "mx-auto flex min-h-dvh w-full max-w-lg flex-col bg-bg",
+		className: "mx-auto flex min-h-dvh w-full max-w-lg flex-col bg-transparent",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
 			className: "flex flex-1 flex-col gap-3 px-5 py-6 pb-24",
 			children
@@ -1666,7 +1667,7 @@ function Back({ onClick }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 		type: "button",
 		onClick,
-		className: "self-start rounded-xl bg-pale px-4 py-2 text-sm font-semibold text-plum",
+		className: "self-start rounded-lg bg-pale px-4 py-2 text-sm font-semibold text-plum",
 		children: "Back"
 	});
 }
@@ -1674,13 +1675,13 @@ function Primary({ label, onClick }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 		type: "button",
 		onClick,
-		className: "min-h-12 rounded-2xl bg-orange font-bold text-plum",
+		className: "min-h-12 rounded-lg bg-orange font-bold text-plum",
 		children: label
 	});
 }
 function Field({ label, value, onChange, maxLength, inputMode }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-		className: "block rounded-2xl border border-line bg-card p-3",
+		className: "block rounded-lg border border-line bg-card p-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 			className: "text-xs font-bold tracking-wide text-purple",
 			children: label.toUpperCase()
@@ -1695,7 +1696,7 @@ function Field({ label, value, onChange, maxLength, inputMode }) {
 }
 function Stat({ label, value, icon }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "rounded-2xl bg-plum p-3 text-white",
+		className: "rounded-lg bg-plum p-3 text-white",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 			className: "flex items-center gap-1 text-[11px] font-bold tracking-wide text-amber",
 			children: [icon, label.toUpperCase()]
@@ -1707,7 +1708,7 @@ function Stat({ label, value, icon }) {
 }
 function Empty({ title, detail }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "rounded-2xl border border-line bg-card p-4",
+		className: "rounded-lg border border-line bg-card p-4",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "font-semibold",
 			children: title
@@ -1722,7 +1723,7 @@ function ItemRow({ item, onOpen }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 		type: "button",
 		onClick: onOpen,
-		className: "rounded-2xl border border-line bg-card p-4 text-left",
+		className: "rounded-lg border border-line bg-card p-4 text-left",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 			className: "font-semibold",
 			children: item.title

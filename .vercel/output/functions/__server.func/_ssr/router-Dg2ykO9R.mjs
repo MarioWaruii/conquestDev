@@ -2,7 +2,7 @@ import { r as __toESM } from "../_runtime.mjs";
 import { a as createRouter, c as createFileRoute, d as require_jsx_runtime, f as require_react, l as createRootRoute, n as Scripts, o as Outlet, r as HeadContent, s as lazyRouteComponent, u as useRouter } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/router-CKQ6Wgxz.js
+// node_modules/.nitro/vite/services/ssr/assets/router-Dg2ykO9R.js
 var import_jsx_runtime = require_jsx_runtime();
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var FALLBACK_MESSAGE = "An unexpected error occurred. Try reloading the page.";
@@ -330,7 +330,7 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-var styles_default = "/assets/styles-Cvw707-5.css";
+var styles_default = "/assets/styles-BlqlNq8-.css";
 var Route$1 = createRootRoute({
 	head: () => ({
 		meta: [
@@ -357,7 +357,7 @@ var Route$1 = createRootRoute({
 			},
 			{
 				rel: "stylesheet",
-				href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;600;700&display=swap"
+				href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
 			},
 			{
 				rel: "manifest",
@@ -379,7 +379,7 @@ var Route$1 = createRootRoute({
 		] })]
 	})
 });
-var $$splitComponentImporter = () => import("./routes-D-W7eUO2.mjs");
+var $$splitComponentImporter = () => import("./routes-DccTvBGf.mjs");
 var rootRouteChildren = { IndexRoute: createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter, "component") }).update({
 	id: "/",
 	path: "/",

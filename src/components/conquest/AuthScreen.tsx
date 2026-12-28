@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { ArrowLeft, KeyRound, LogIn, Mail, ShieldAlert, UserPlus } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 export type AuthMode =
@@ -214,196 +215,205 @@ export function AuthScreen({
         </div>
       )}
       {notice && (
-        <div className="rounded-lg bg-pale p-3 text-sm font-semibold text-plum">
-          {notice}
-        </div>
-      )}
-
-      {mode === "confirm" && (
-        <div className="flex flex-col gap-2">
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void handleResend()}
-            className="min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
-          >
-            {busy ? "Sending..." : "Resend confirmation email"}
-          </button>
-          <button
-            type="button"
-            onClick={() => switchMode("signIn")}
-            className="min-h-12 rounded-lg bg-pale font-semibold text-plum"
-          >
-            Back to sign in
-          </button>
-        </div>
-      )}
-
-      {mode === "signIn" && (
-        <form onSubmit={(e) => void handleSignIn(e)} className="flex flex-col gap-3">
-          <label className="block rounded-lg border border-line bg-card p-3">
-            <span className="text-xs font-bold tracking-wide text-purple">EMAIL</span>
-            <input
-              type="email"
-              autoComplete="email"
-              className="mt-1 w-full bg-transparent text-base text-ink outline-none"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </label>
-          <label className="block rounded-lg border border-line bg-card p-3">
-            <span className="text-xs font-bold tracking-wide text-purple">PASSWORD</span>
-            <input
-              type="password"
-              autoComplete="current-password"
-              className="mt-1 w-full bg-transparent text-base text-ink outline-none"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </label>
-          <button
-            type="submit"
-            disabled={busy}
-            className="min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
-          >
-            {busy ? "Signing in..." : "Sign in"}
-          </button>
-          <div className="flex items-center justify-between gap-2 text-sm">
-            <button
-              type="button"
-              onClick={() => switchMode("signUp")}
-              className="font-semibold text-purple"
-            >
-              Create account
-            </button>
-            <button
-              type="button"
-              onClick={() => switchMode("reset")}
-              className="font-semibold text-muted"
-            >
-              Forgot password?
-            </button>
+          <div className="rounded-lg border border-line bg-pale p-3 text-sm font-semibold text-plum">
+            {notice}
           </div>
-        </form>
       )}
 
-      {mode === "signUp" && (
-        <form onSubmit={(e) => void handleSignUp(e)} className="flex flex-col gap-3">
-          <label className="block rounded-lg border border-line bg-card p-3">
-            <span className="text-xs font-bold tracking-wide text-purple">
-              YOUR NAME · OPTIONAL
-            </span>
-            <input
-              type="text"
-              autoComplete="name"
-              maxLength={40}
-              className="mt-1 w-full bg-transparent text-base text-ink outline-none"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </label>
-          <label className="block rounded-lg border border-line bg-card p-3">
-            <span className="text-xs font-bold tracking-wide text-purple">EMAIL</span>
-            <input
-              type="email"
-              autoComplete="email"
-              className="mt-1 w-full bg-transparent text-base text-ink outline-none"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </label>
-          <label className="block rounded-lg border border-line bg-card p-3">
-            <span className="text-xs font-bold tracking-wide text-purple">
-              PASSWORD (MIN 6 CHARS)
-            </span>
-            <input
-              type="password"
-              autoComplete="new-password"
-              className="mt-1 w-full bg-transparent text-base text-ink outline-none"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </label>
-          <button
-            type="submit"
-            disabled={busy}
-            className="min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
-          >
-            {busy ? "Creating account..." : "Create account"}
-          </button>
+          {mode === "confirm" && (
+            <div className="flex flex-col gap-2">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void handleResend()}
+                className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
+              >
+                <Mail size={16} />
+                {busy ? "Sending..." : "Resend confirmation email"}
+              </button>
+              <button
+                type="button"
+                onClick={() => switchMode("signIn")}
+                className="flex min-h-12 items-center justify-center gap-2 rounded-lg border border-line bg-pale font-semibold text-plum"
+              >
+                <ArrowLeft size={16} />
+                Back to sign in
+              </button>
+            </div>
+          )}
+
+          {mode === "signIn" && (
+            <form onSubmit={(e) => void handleSignIn(e)} className="flex flex-col gap-3">
+              <label className="block rounded-lg border border-line bg-card p-3">
+                <span className="text-xs font-bold tracking-wide text-purple">EMAIL</span>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  className="mt-1 w-full bg-transparent text-base text-ink outline-none"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </label>
+              <label className="block rounded-lg border border-line bg-card p-3">
+                <span className="text-xs font-bold tracking-wide text-purple">PASSWORD</span>
+                <input
+                  type="password"
+                  autoComplete="current-password"
+                  className="mt-1 w-full bg-transparent text-base text-ink outline-none"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </label>
+              <button
+                type="submit"
+                disabled={busy}
+                className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
+              >
+                <LogIn size={16} />
+                {busy ? "Signing in..." : "Sign in"}
+              </button>
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <button
+                  type="button"
+                  onClick={() => switchMode("signUp")}
+                  className="font-semibold text-purple"
+                >
+                  Create account
+                </button>
+                <button
+                  type="button"
+                  onClick={() => switchMode("reset")}
+                  className="font-semibold text-muted"
+                >
+                  Forgot password?
+                </button>
+              </div>
+            </form>
+          )}
+
+          {mode === "signUp" && (
+            <form onSubmit={(e) => void handleSignUp(e)} className="flex flex-col gap-3">
+              <label className="block rounded-lg border border-line bg-card p-3">
+                <span className="text-xs font-bold tracking-wide text-purple">
+                  YOUR NAME · OPTIONAL
+                </span>
+                <input
+                  type="text"
+                  autoComplete="name"
+                  maxLength={40}
+                  className="mt-1 w-full bg-transparent text-base text-ink outline-none"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </label>
+              <label className="block rounded-lg border border-line bg-card p-3">
+                <span className="text-xs font-bold tracking-wide text-purple">EMAIL</span>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  className="mt-1 w-full bg-transparent text-base text-ink outline-none"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </label>
+              <label className="block rounded-lg border border-line bg-card p-3">
+                <span className="text-xs font-bold tracking-wide text-purple">
+                  PASSWORD (MIN 6 CHARS)
+                </span>
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  className="mt-1 w-full bg-transparent text-base text-ink outline-none"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </label>
+              <button
+                type="submit"
+                disabled={busy}
+                className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
+              >
+                <UserPlus size={16} />
+                {busy ? "Creating account..." : "Create account"}
+              </button>
+              <button
+                type="button"
+                onClick={() => switchMode("signIn")}
+                className="flex min-h-12 items-center justify-center gap-2 rounded-lg border border-line bg-pale font-semibold text-plum"
+              >
+                <ArrowLeft size={16} />
+                Already have an account? Sign in
+              </button>
+            </form>
+          )}
+
+          {mode === "reset" && (
+            <form onSubmit={(e) => void handleReset(e)} className="flex flex-col gap-3">
+              <label className="block rounded-lg border border-line bg-card p-3">
+                <span className="text-xs font-bold tracking-wide text-purple">EMAIL</span>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  className="mt-1 w-full bg-transparent text-base text-ink outline-none"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </label>
+              <button
+                type="submit"
+                disabled={busy}
+                className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
+              >
+                <Mail size={16} />
+                {busy ? "Sending link..." : "Send reset link"}
+              </button>
+              <button
+                type="button"
+                onClick={() => switchMode("signIn")}
+                className="flex min-h-12 items-center justify-center gap-2 rounded-lg border border-line bg-pale font-semibold text-plum"
+              >
+                <ArrowLeft size={16} />
+                Back to sign in
+              </button>
+            </form>
+          )}
+
+          {mode === "updatePassword" && (
+            <form
+              onSubmit={(e) => void handleUpdatePassword(e)}
+              className="flex flex-col gap-3"
+            >
+              <label className="block rounded-lg border border-line bg-card p-3">
+                <span className="text-xs font-bold tracking-wide text-purple">
+                  NEW PASSWORD (MIN 6 CHARS)
+                </span>
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  className="mt-1 w-full bg-transparent text-base text-ink outline-none"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </label>
+              <button
+                type="submit"
+                disabled={busy}
+                className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
+              >
+                <KeyRound size={16} />
+                {busy ? "Saving..." : "Save new password"}
+              </button>
+            </form>
+          )}
+
           <button
             type="button"
-            onClick={() => switchMode("signIn")}
-            className="min-h-12 rounded-lg bg-pale font-semibold text-plum"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-lg border border-line bg-pale font-semibold text-plum"
+            onClick={onOpenSos}
           >
-            Already have an account? Sign in
+            <ShieldAlert size={16} />
+            Open SOS without setup
           </button>
-        </form>
-      )}
-
-      {mode === "reset" && (
-        <form onSubmit={(e) => void handleReset(e)} className="flex flex-col gap-3">
-          <label className="block rounded-lg border border-line bg-card p-3">
-            <span className="text-xs font-bold tracking-wide text-purple">EMAIL</span>
-            <input
-              type="email"
-              autoComplete="email"
-              className="mt-1 w-full bg-transparent text-base text-ink outline-none"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </label>
-          <button
-            type="submit"
-            disabled={busy}
-            className="min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
-          >
-            {busy ? "Sending link..." : "Send reset link"}
-          </button>
-          <button
-            type="button"
-            onClick={() => switchMode("signIn")}
-            className="min-h-12 rounded-lg bg-pale font-semibold text-plum"
-          >
-            Back to sign in
-          </button>
-        </form>
-      )}
-
-      {mode === "updatePassword" && (
-        <form
-          onSubmit={(e) => void handleUpdatePassword(e)}
-          className="flex flex-col gap-3"
-        >
-          <label className="block rounded-lg border border-line bg-card p-3">
-            <span className="text-xs font-bold tracking-wide text-purple">
-              NEW PASSWORD (MIN 6 CHARS)
-            </span>
-            <input
-              type="password"
-              autoComplete="new-password"
-              className="mt-1 w-full bg-transparent text-base text-ink outline-none"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </label>
-          <button
-            type="submit"
-            disabled={busy}
-            className="min-h-12 rounded-lg bg-orange font-bold text-plum disabled:opacity-60"
-          >
-            {busy ? "Saving..." : "Save new password"}
-          </button>
-        </form>
-      )}
-
-      <button
-        type="button"
-        className="min-h-12 rounded-lg bg-pale font-semibold text-plum"
-        onClick={onOpenSos}
-      >
-        Open SOS without setup
-      </button>
-    </>
-  );
+        </>
+      );
 }

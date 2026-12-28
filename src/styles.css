@@ -9,7 +9,7 @@
   --color-plum: #240046;
   --color-purple: #5a189a;
   --color-pale: #eadcf8;
-  --color-line: #dfd3ec;
+  --color-line: #cbbbe0;
   --color-orange: #ff6d00;
   --color-amber: #ff9e00;
   --color-card: #ffffff;
@@ -17,15 +17,18 @@
 }
 
 @layer base {
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
   html,
   body,
   #app {
     min-height: 100%;
   }
+
   body {
     margin: 0;
     background-color: var(--color-bg);
@@ -39,11 +42,14 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+
   .font-display {
     letter-spacing: -0.025em;
     font-weight: 700;
   }
+
   @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
